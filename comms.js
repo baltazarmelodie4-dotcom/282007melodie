@@ -20,9 +20,8 @@ function displayProducts() {
             <div class="product">
                 <h3>${p.name}</h3>
                 <p>Price: ₱${p.price}</p>
-                <button 
-                    onclick="addToCart(${p.id})"
-                    ${inCart ? "class='disabled' disabled" : ""}
+                <button onclick="addToCart(${p.id})"
+                    ${inCart ? "disabled" : ""}
                 >
                     ${inCart ? "Already in Cart" : "Add to Cart"}
                 </button>

@@ -1,19 +1,22 @@
-body {
-  font-family: Arial;
-  padding: 20px;
-  background: lightblue;
-  background-image: radial-gradient(#ddd 1px, transparent 1px);
-  background-size: 20px 20px;
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.shop-links{
-  text-decoration: none;
-  size: 5px;
+/* BODY */
+body{
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    display: flex;
+    gap: 25px;
+    padding: 30px;
+    min-height: 100vh;
 }
-
-h2 {
+h1 {
   display: inline-block;
   margin-top: 50px;
+  border-radius: 35px;
   font-size: 24px;
   font-weight: bold;
   font-family: cursive;
@@ -23,81 +26,162 @@ h2 {
   box-shadow: 0 3px 8px rgba(0,0,0,0.1);
 }
 
-h2 {
-  display: block;
-  width: fit-content;
-  margin-left: auto;
-  margin-right: auto;
-  border-radius: 25px;
+
+/* PRODUCTS SECTION */
+.products{
+    width: 75%;
+    padding-left: 30px;
 }
 
-.shop-info {
-  text-align: center;
-  margin-top: 40px;
-  margin-bottom: 20px;
+.products h1{
+    margin-bottom: 25px;
+    color: #2d6a4f;
+    font-size: 42px;
 }
 
-.shop-info p {
-  color: #666;
+/* PRODUCT GRID */
+#productList{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
-
-.products {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  justify-content: center;
-  margin-top: 20px;
+/* PRODUCT CARD */
+.product{
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 220px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    border-left: 7px solid #52b788;
 }
 
-.cart {
-  background: white;
-  border-radius: 25px;
-  padding: 15px;
-  margin: 60px auto;
-  max-width: 400px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+.product:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
 }
 
-.product {
-  width: 180px;
-  background: white;
-  border-radius: 12px;
-  padding: 15px;
-  text-align: center;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  transition: 0.2s;
+.product h3{
+    color: #1b4332;
+    margin-bottom: 12px;
+    font-size: 32px;
 }
 
-.product:hover {
-  transform: translateY(-5px);
+.product p{
+    margin-bottom: 15px;
+    color: #444;
+    font-size: 22px;
 }
 
-button {
-   margin-top: 5px;
-  padding: 6px 10px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
+/* BUTTONS */
+button{
+    background: #40916c;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 5px;
+    font-size: 15px;
 }
 
-button:hover {
-  opacity: 0.85;
+button:hover{
+    background: #2d6a4f;
 }
 
-button {
-  background: #4CAF50;
-  color: white;
+/* DISABLED BUTTON */
+.disabled{
+    background: gray;
+    cursor: not-allowed;
 }
 
-button[disabled] {
-  background: gray;
-  cursor: not-allowed;
+.disabled:hover{
+    background: gray;
 }
 
-footer {
-  text-align: center;
-  margin-top: 50px;
-  color: #777;
-  font-size: 14px;
+/* CART */
+.cart{
+    width: 25%;
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.cart h2{
+    color: #2d6a4f;
+    margin-bottom: 15px;
+    font-size: 38px;
+}
+
+.cart h3{
+    margin-top: 15px;
+    color: #1b4332;
+    font-size: 22px;
+}
+
+/* CART ITEMS */
+#cartItems div{
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+#cartItems b{
+    color: #1b4332;
+    font-size: 18px;
+}
+
+hr{
+    border: none;
+    border-top: 1px solid #ddd;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer{
+    position: fixed;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    color: #444;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1200px){
+
+    #productList{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 800px){
+
+    body{
+        flex-direction: column;
+    }
+
+    .products,
+    .cart{
+        width: 100%;
+    }
+
+    #productList{
+        grid-template-columns: 1fr;
+    }
+
+    .cart{
+        position: relative;
+    }
+
 }
